@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00C6FF"/>
+      <stop offset="100%" style="stop-color:#0072FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="320" height="80" fill="#0D0D0D" rx="10"/>
+
+  <!-- IT Icon: Circuit/Chip -->
+  <rect x="14" y="20" width="40" height="40" rx="6" fill="none" stroke="url(#accentGrad)" stroke-width="2.5"/>
+  <!-- Inner chip lines -->
+  <rect x="22" y="28" width="24" height="24" rx="3" fill="url(#accentGrad)" opacity="0.15"/>
+  <line x1="26" y1="28" x2="26" y2="52" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <line x1="34" y1="28" x2="34" y2="52" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <line x1="42" y1="28" x2="42" y2="52" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <line x1="22" y1="33" x2="46" y2="33" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <line x1="22" y1="40" x2="46" y2="40" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <line x1="22" y1="47" x2="46" y2="47" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <!-- Pin dots -->
+  <circle cx="14" cy="30" r="2" fill="#00C6FF"/>
+  <circle cx="14" cy="40" r="2" fill="#00C6FF"/>
+  <circle cx="14" cy="50" r="2" fill="#00C6FF"/>
+  <circle cx="54" cy="30" r="2" fill="#00C6FF"/>
+  <circle cx="54" cy="40" r="2" fill="#00C6FF"/>
+  <circle cx="54" cy="50" r="2" fill="#00C6FF"/>
+  <circle cx="24" cy="20" r="2" fill="#00C6FF"/>
+  <circle cx="34" cy="20" r="2" fill="#00C6FF"/>
+  <circle cx="44" cy="20" r="2" fill="#00C6FF"/>
+  <circle cx="24" cy="60" r="2" fill="#00C6FF"/>
+  <circle cx="34" cy="60" r="2" fill="#00C6FF"/>
+  <circle cx="44" cy="60" r="2" fill="#00C6FF"/>
+
+  <!-- Company Name -->
+  <text x="72" y="46" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="1">Alla</text>
+  <text x="114" y="46" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="url(#accentGrad)" letter-spacing="1">Solutions</text>
+
+  <!-- Tagline -->
+  <text x="72" y="62" font-family="'Segoe UI', Arial, sans-serif" font-size="9" fill="#888888" letter-spacing="2">IT SERVICES &amp; CONSULTING</text>
+</svg>

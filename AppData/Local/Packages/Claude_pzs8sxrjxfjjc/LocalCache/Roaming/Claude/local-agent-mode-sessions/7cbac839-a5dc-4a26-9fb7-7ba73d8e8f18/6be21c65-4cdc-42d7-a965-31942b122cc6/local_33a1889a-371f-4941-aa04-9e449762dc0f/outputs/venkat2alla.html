@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>venkat2alla — Data Analyst</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --border: #2a2a38;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --card: #16161f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(15,15,19,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.2rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent2); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--text); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding-top: 6rem;
+    }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.5px; margin-bottom: 1.2rem;
+    }
+    h1 .name { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 2rem; line-height: 1.7;
+    }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.6rem;
+      border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #5a52e0; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* SECTION HEADINGS */
+    h2 {
+      font-size: 1.9rem; font-weight: 700; letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+    h2 span { color: var(--accent); }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .skill-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .skill-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .project-tag {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--accent2); margin-bottom: 0.6rem;
+    }
+    .project-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .project-stack {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;
+    }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.2rem 0.55rem;
+      font-size: 0.72rem; color: var(--muted);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+    .stat-block { display: flex; flex-direction: column; gap: 1.2rem; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.4rem;
+    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    #contact p { color: var(--muted); max-width: 480px; margin: 0 auto 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.65rem 1.2rem;
+      text-decoration: none; color: var(--text); font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* SCROLL FADE */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#hero">venkat<span>2alla</span></a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="tag">Data Analyst</span>
+    <h1>Hi, I'm <span class="name">Venkat</span>.<br>I turn data into decisions.</h1>
+    <p class="hero-desc">
+      Senior Data Analyst specializing in transforming complex datasets into clear, actionable insights that drive business outcomes.
+    </p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade-in">
+    <h2>What I <span>work with</span></h2>
+    <p class="section-sub">Tools and technologies I use day-to-day</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>SQL</h3>
+        <p>PostgreSQL, MySQL, BigQuery, complex query optimization</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Visualization</h3>
+        <p>Tableau, Power BI, Looker, Plotly Dash</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <h3>Cloud & Data</h3>
+        <p>AWS, GCP, Snowflake, dbt, Apache Spark</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <h3>Machine Learning</h3>
+        <p>Predictive modeling, clustering, regression, A/B testing</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📈</div>
+        <h3>Statistics</h3>
+        <p>Hypothesis testing, forecasting, cohort analysis</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-in">
+    <h2>Featured <span>Projects</span></h2>
+    <p class="section-sub">A selection of analyses and dashboards I've built</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-tag">Dashboard</div>
+        <h3>Revenue Attribution Model</h3>
+        <p>Multi-touch attribution pipeline analyzing $50M in annual transactions across 12 acquisition channels.</p>
+        <div class="project-stack">
+          <span class="chip">Python</span><span class="chip">BigQuery</span><span class="chip">Looker</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">ML Model</div>
+        <h3>Churn Prediction</h3>
+        <p>Gradient-boosted classifier with 89% precision, enabling proactive retention campaigns for 200K+ users.</p>
+        <div class="project-stack">
+          <span class="chip">Scikit-learn</span><span class="chip">SQL</span><span class="chip">Tableau</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Analysis</div>
+        <h3>Supply Chain Optimization</h3>
+        <p>Identified $2.3M in cost savings through demand forecasting and inventory rebalancing analysis.</p>
+        <div class="project-stack">
+          <span class="chip">Pandas</span><span class="chip">Snowflake</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about" class="fade-in">
+    <h2>About <span>Me</span></h2>
+    <p class="section-sub">A little background</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Senior Data Analyst with a passion for finding the story hidden in the numbers. I thrive at the intersection of business strategy and technical execution.</p>
+        <p>Whether it's building end-to-end data pipelines, designing self-serve dashboards, or running rigorous A/B tests, I focus on delivering clarity — not just charts.</p>
+        <p>Outside of work, I enjoy contributing to open-source analytics tools and exploring new ways to make data more accessible.</p>
+      </div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years in Data Analytics</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Dashboards & Reports Shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$10M+</div>
+          <div class="stat-label">Business Impact Identified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <h2>Let's <span>Connect</span></h2>
+    <p>Open to freelance projects, full-time roles, and collaborations on interesting data problems.</p>
+    <div class="contact-links">
+      <a href="mailto:venkat2alla@gmail.com" class="contact-link">
+        <span>✉️</span> venkat2alla@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/venkat2alla" class="contact-link" target="_blank">
+        <span>💼</span> LinkedIn
+      </a>
+      <a href="https://github.com/venkat2alla" class="contact-link" target="_blank">
+        <span>🐙</span> GitHub
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 venkat2alla · Built with care
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
